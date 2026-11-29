@@ -1,7 +1,7 @@
 # Abhinav Lenkala
 
 **Software engineering · Applied machine learning · Data engineering**
-Northeastern University · Artificial Intelligence and Business
+Northeastern University · Artificial Intelligence and Business · Class of 2030
 
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-abhinav--lenkala-0A66C2?logo=linkedin&logoColor=white)](https://www.linkedin.com/in/abhinav-lenkala/)
 
@@ -36,19 +36,22 @@ worked. My focus is rigorous evaluation, reproducibility and measurable performa
 
 `Python` `pandas` `NumPy` `SciPy` `pytest` `GitHub Actions` `PostgreSQL / Supabase` `Node.js / Express` `JavaScript` `Vercel`
 
-### [CVC Spectrum Analysis](https://github.com/26lenkalaa/Critical-Vesicle-Concentration-Analysis-Through-ML-Model): automated lab-data pipeline
+### [CVC Spectrum Analysis](https://github.com/26lenkalaa/Critical-Vesicle-Concentration-Analysis-Through-ML-Model): absorbance-spectrum analysis
 *Scientific computing · data engineering*
 
-- Detects critical vesicle/micelle transition points in plate-reader absorbance spectra, using automated
-  statistical breakpoint analysis of a ratiometric dye signal. It began as a script I wrote in a university research lab in
-  high school to replace manual peak-picking, and I later rebuilt it after testing its assumptions
-  against real data.
-- A configurable pipeline: declarative YAML plate maps, replicate and control handling, and R²-based
-  breakpoint detection that matches the lab's method. It writes reports and plots automatically.
-- Built and evaluated a supervised alternative (logistic regression), documented why the available
-  labelled data can't support it yet, and kept the statistical method.
+<img src="assets/cvc-transition.png" alt="Absorbance ratio across two dilution series, with the transition between wells marked for each" width="640">
 
-`Python` `NumPy` `SciPy` `pandas` `scikit-learn` `matplotlib` `YAML`
+- Detects critical vesicle/micelle transition points in plate-reader absorbance spectra from a
+  ratiometric dye signal: per-well peak detection in two wavelength windows, baseline subtraction, and a
+  high/low ratio tracked across each dilution series.
+- Began as a script I wrote in a university research lab in high school to replace manual
+  peak-picking. I later rebuilt it after testing its assumptions against real data, which showed the
+  original calibration-standard assumption was wrong.
+- Built and evaluated a supervised alternative (logistic regression, leave-one-out CV). I documented
+  that it doesn't yet reproduce the confirmed transitions on the available labelled data, and kept
+  the lab-confirmed breakpoints as ground truth.
+
+`Python` `pandas` `NumPy` `scikit-learn` `matplotlib`
 
 ### [WaterTracker](https://github.com/26lenkalaa/WaterTracker): local-first iMessage assistant for macOS
 *Systems · application development*
@@ -56,6 +59,8 @@ worked. My focus is rigorous evaluation, reproducibility and measurable performa
 | **317 ms → 37 ms** | **284** |
 | :---: | :---: |
 | CLI command latency after lazy-loading the SDK (−88%) | unit tests, with mutation testing used to check their effectiveness |
+
+<img src="assets/watertracker-imessage.png" alt="A WaterTracker reminder in iMessage and its follow-up when there was no reply" width="560">
 
 - Texts reminders through Messages and reads the replies from the local `chat.db` with SQLite. It parses
   free-text answers like "drank 500ml and a bottle at the gym", with an optional LLM parser and a

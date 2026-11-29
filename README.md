@@ -1,6 +1,6 @@
 # Abhinav Lenkala
 
-**Software engineering · Applied machine learning · Data engineering**
+**Software engineering · Applied machine learning · Data engineering**<br>
 Northeastern University · Artificial Intelligence and Business · Class of 2030
 
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-abhinav--lenkala-0A66C2?logo=linkedin&logoColor=white)](https://www.linkedin.com/in/abhinav-lenkala/)
@@ -39,19 +39,20 @@ worked. My focus is rigorous evaluation, reproducibility and measurable performa
 ### [CVC Spectrum Analysis](https://github.com/26lenkalaa/Critical-Vesicle-Concentration-Analysis-Through-ML-Model): absorbance-spectrum analysis
 *Scientific computing · data engineering*
 
-<img src="assets/cvc-transition.png" alt="Absorbance ratio across two dilution series, with the transition between wells marked for each" width="640">
+<img src="assets/cvc-series.png" alt="Pipeline output: absorbance ratio across a dilution series, with the detected transition marked (high confidence)" width="640">
 
-- Detects critical vesicle/micelle transition points in plate-reader absorbance spectra from a
-  ratiometric dye signal: per-well peak detection in two wavelength windows, baseline subtraction, and a
-  high/low ratio tracked across each dilution series.
+- Detects critical vesicle/micelle transition points in plate-reader absorbance spectra. It
+  auto-selects the dye's wavelength pair, subtracts the baseline, computes per-well ratios, and finds
+  the breakpoint where a linear fit's R² drops, with a confidence level for each series.
+- Configurable from the command line: YAML plate maps group the wells into series, replicates and
+  controls (replicate CV is reported), and an auto-segmentation fallback handles files with no plate map.
+  Each file gets a Markdown/JSON report and a plot.
 - Began as a script I wrote in a university research lab in high school to replace manual
-  peak-picking. I later rebuilt it after testing its assumptions against real data, which showed the
-  original calibration-standard assumption was wrong.
-- Built and evaluated a supervised alternative (logistic regression, leave-one-out CV). I documented
-  that it doesn't yet reproduce the confirmed transitions on the available labelled data, and kept
-  the lab-confirmed breakpoints as ground truth.
+  peak-picking. I later rebuilt it after testing its assumptions against real data. A supervised
+  alternative (logistic regression, leave-one-out CV) was built and evaluated, then kept as an
+  experiment because the available labelled data can't support it yet.
 
-`Python` `pandas` `NumPy` `scikit-learn` `matplotlib`
+`Python` `pandas` `NumPy` `SciPy` `scikit-learn` `matplotlib` `YAML`
 
 ### [WaterTracker](https://github.com/26lenkalaa/WaterTracker): local-first iMessage assistant for macOS
 *Systems · application development*

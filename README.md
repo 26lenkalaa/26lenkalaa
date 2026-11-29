@@ -1,39 +1,73 @@
-## Hey 👋, I'm Abhinav Lenkala!
+# Abhinav Lenkala
 
-Student at **Northeastern** · SWEF Fall 2026 · TAMID
+**Software engineering · Applied machine learning · Data engineering**
+Northeastern University · Software Engineering Foundations (SWEF), Fall 2026 · TAMID
 
-I like building things that make a prediction and then check, honestly, whether it was right. That
-usually means a model, a pipeline that runs on its own, and a website that shows the results, including
-the ones that didn't work.
-<br/>
-<br/>
+I build end-to-end systems that turn raw data into measurable, reproducible results: the pipeline that
+collects the data, the model, the automation that keeps it running, and the page that shows whether it
+worked. I care most about evaluation: out-of-sample tests, honest error bars, and reporting the ideas
+that failed.
 
-### 🧐 More About Me:
+---
 
-- 🔭 &nbsp; I'm currently working on **[TaBet](https://github.com/26lenkalaa/TaBet)**, Premier League forecasts measured against the betting market ([live site](https://ta-bet-ml-model-edition.vercel.app))
-- 📈 &nbsp; TaBet trails closing odds by **0.008 log-loss**, about half the gap of a results-only model
-- 🧪 &nbsp; Every idea is **pre-registered before it's tested**: 20 tests so far, one idea kept
-- 🤖 &nbsp; A GitHub Actions logger saves forecasts before every kickoff and never edits them
-- 👨🏻‍💻 &nbsp; Most of my projects are on [GitHub](https://github.com/26lenkalaa?tab=repositories)
-- ⚽ &nbsp; Ask me about xG, Dixon-Coles, or why beating the market is so hard
+## Featured projects
 
-<br/>
+### [TaBet](https://github.com/26lenkalaa/TaBet): Premier League forecasting vs the betting market
+*Machine learning · full stack* · [Live site](https://ta-bet-ml-model-edition.vercel.app)
 
-### 🔨 Languages and Tools:
+| **0.008** | **~50%** | **20** | **every 30 min** |
+| :---: | :---: | :---: | :---: |
+| log-loss gap to closing market odds (2024–26) | smaller gap than a results-only baseline | pre-registered experiments | automated forecast logging |
 
-<a href="https://skillicons.dev"><img src="https://skillicons.dev/icons?i=py,js,html,css,nodejs,express,postgres,supabase,vercel,githubactions,git,vscode&perline=12" alt="Python, JavaScript, HTML, CSS, Node.js, Express, PostgreSQL, Supabase, Vercel, GitHub Actions, Git, VS Code" /></a>
+- Two-stage model: Dixon-Coles team strength, then a Poisson regression on opponent-adjusted xG and the
+  starting XI. The market odds are only the benchmark, never an input.
+- Pre-registered experiments with fixed decision rules and a data ledger that stops any test season
+  being reused. Every result is published with its 95% interval, including the ideas that
+  failed.
+- A GitHub Actions logger saves forecasts 24 hours before kickoff, and again with confirmed lineups just
+  before kickoff, into append-only logs. That makes the live evaluation free of hindsight.
+- **My part:** the Premier League model and experiments, the logging and data pipelines (FPL, API-Football,
+  Supabase), the Express API and the site's match, research and notebook pages. Teammates built the NFL
+  and NBA sections.
 
-<br/>
+`Python` `pandas` `NumPy` `SciPy` `pytest` `GitHub Actions` `PostgreSQL / Supabase` `Node.js / Express` `JavaScript` `Vercel`
 
-### 📊 GitHub Stats
+### [CVC Spectrum Analysis](https://github.com/26lenkalaa/Critical-Vesicle-Concentration-Analysis-Through-ML-Model): automated lab-data pipeline
+*Scientific computing · data engineering*
 
-<img height="165" src="https://github-readme-stats.vercel.app/api?username=26lenkalaa&show_icons=true&hide_border=true&bg_color=0d1117&title_color=3987e5&icon_color=3987e5&text_color=c9d1d9&include_all_commits=true&disable_animations=true&count_private=true" alt="GitHub stats" />
-<img height="165" src="https://github-readme-stats.vercel.app/api/top-langs/?username=26lenkalaa&layout=compact&disable_animations=true&hide_border=true&bg_color=0d1117&title_color=3987e5&text_color=c9d1d9" alt="Most used languages" />
+- Finds the critical vesicle/micelle concentration in plate-reader absorbance spectra by detecting the
+  breakpoint in a ratiometric dye signal. It began as a script I wrote in a university research lab in
+  high school to replace manual peak-picking, and I later rebuilt it after testing its assumptions
+  against real data.
+- A configurable pipeline: declarative YAML plate maps, replicate and control handling, and R²-based
+  breakpoint detection that matches the lab's method. It writes reports and plots automatically.
+- Tested a supervised alternative (logistic regression, leave-one-out CV, ~80% on 20 labelled wells)
+  against the confirmed breakpoints, and documented why it doesn't replace the R² method yet.
 
-<br/>
+`Python` `NumPy` `SciPy` `pandas` `scikit-learn` `matplotlib` `YAML`
 
-### 🛠️ My Projects
+### [WaterTracker](https://github.com/26lenkalaa/WaterTracker): local-first iMessage assistant for macOS
+*Systems · application development*
 
-<a href="https://github.com/26lenkalaa/TaBet"><img alt="TaBet: Premier League forecasts vs the betting market" src="./projects/tabet.svg" height="96" /></a>
-<a href="https://github.com/26lenkalaa/Critical-Vesicle-Concentration-Analysis-Through-ML-Model"><img alt="CVC Analysis: critical vesicle concentration from absorbance spectra" src="./projects/cvc.svg" height="96" /></a>
-<a href="https://github.com/26lenkalaa/WaterTracker"><img alt="WaterTracker: water reminders over iMessage" src="./projects/watertracker.svg" height="96" /></a>
+| **317 ms → 37 ms** | **284** |
+| :---: | :---: |
+| CLI command latency after lazy-loading the SDK (−88%) | unit tests, checked by mutation testing |
+
+- Texts reminders through Messages and reads the replies from the local `chat.db` with SQLite. It parses
+  free-text answers like "drank 500ml and a bottle at the gym", with an optional LLM parser and a
+  deterministic fallback.
+- Runs as a macOS LaunchAgent that restarts itself, with a `doctor` command that diagnoses the two
+  macOS permissions it needs. Standard library only, no server and no account.
+
+`Python` `SQLite` `macOS LaunchAgents` `AppleScript` `unittest`
+
+---
+
+## Technical skills
+
+| Area | Tools |
+| --- | --- |
+| **Languages** | Python, JavaScript, SQL, HTML/CSS |
+| **ML & statistics** | pandas, NumPy, SciPy, scikit-learn; Poisson/GLM models, backtesting, bootstrap confidence intervals |
+| **Data & backend** | PostgreSQL, Supabase, Node.js, Express, REST APIs |
+| **Infrastructure & testing** | GitHub Actions, Vercel, Git, pytest, unittest |

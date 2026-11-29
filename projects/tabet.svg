@@ -1,8 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="400" height="96" viewBox="0 0 400 96">
-  <rect x="0.5" y="0.5" width="399" height="95" rx="10" fill="#0d1117" stroke="#30363d"/>
-  <rect x="0.5" y="0.5" width="6" height="95" rx="3" fill="#3987e5"/>
-  <text x="26" y="40" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="22">⚽</text>
-  <text x="60" y="38" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="19" font-weight="600" fill="#e6edf3">TaBet</text>
-  <text x="26" y="64" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" fill="#9198a1">Premier League forecasts vs the betting market</text>
-  <text x="26" y="84" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" fill="#3987e5">Python · Actions · Supabase · Vercel</text>
-</svg>

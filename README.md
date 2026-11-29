@@ -1,7 +1,9 @@
 # Abhinav Lenkala
 
 **Software engineering · Applied machine learning · Data engineering**
-Northeastern University · Software Engineering Foundations (SWEF), Fall 2026 · TAMID
+Northeastern University · Artificial Intelligence and Business · Software Engineering Foundations (SWEF), Fall 2026
+
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-abhinav--lenkala-0A66C2?logo=linkedin&logoColor=white)](https://www.linkedin.com/in/abhinav-lenkala/)
 
 I build end-to-end systems that turn raw data into measurable, reproducible results: the pipeline that
 collects the data, the model, the automation that keeps it running, and the page that shows whether it
